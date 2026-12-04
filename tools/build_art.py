@@ -96,6 +96,10 @@ def make_materials():
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
         "t": pbr_material("Moss", "#6f8558", roughness=0.9),
         "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
+        "p": pbr_material("Pink Glow", "#d75e5e", emission="#d75e5e", strength=3.0),
+        "a": pbr_material("Red", "#9f1f1f", emission="#d75e5e", strength=0.05),
+
+
     })
 
 
@@ -121,6 +125,45 @@ def voxels(bm, layers, below_ground=0):
                 cube = bmesh.ops.create_cube(bm, size=1 / VOXELS, matrix=Matrix.Translation(center))
                 for face in {f for v in cube["verts"] for f in v.link_faces}:
                     face.material_index = PALETTE[char]
+
+
+# Alternate pink glowing pebble design. Smaller than apple
+# def build_food(bm):
+#    voxels(bm, ["""
+#       ....
+#       .pp.
+#       .pp.
+#       ....
+#       """, """
+#       ....
+#      .pp.
+#      .pp.
+#      ....
+#      """])
+
+# Apple-like design
+def build_food(bm):
+    voxels(bm, ["""
+        aaaa
+        aaaa
+        aaaa
+        aaaa
+        """, """
+        aaaa
+        aaaa
+        aaaa
+        aaaa
+        """, """
+        aaaa
+        aaaa
+        aaaa
+        aaaa
+        """, """
+        ....
+        .t..
+        ....
+        ....
+        """])
 
 
 def build_head(bm):
@@ -191,6 +234,9 @@ def build_wall(bm):
         wwww
         """] * 3)
 
+FOOD = {
+    "food": build_food
+}
 
 PIECES = {  # the dragon kit; the game finds each mesh by these names
     "head": build_head,
@@ -237,7 +283,7 @@ def lay_out_kit(scene):
     """One row per registry, so a GLB viewer shows a tidy catalog instead of every piece
     stacked on the origin. Each mesh is still modeled around its own cell's center."""
     spacing = 1.5
-    for row, registry in enumerate([PIECES, TILES]):
+    for row, registry in enumerate([FOOD, PIECES, TILES]):
         for column, (name, build) in enumerate(registry.items()):
             make_object(scene, name, build, location=(column * spacing, -row * spacing, 0))
 
