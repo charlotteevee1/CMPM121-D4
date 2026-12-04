@@ -19,6 +19,7 @@ var camera := Camera3D.new()
 var food := MeshInstance3D.new()
 var _clock := 0.0
 var score_label := Label.new()
+var center_label := Label.new()
 
 
 func _ready() -> void:
@@ -31,14 +32,28 @@ func _ready() -> void:
 	add_child(ui)
 	ui.add_child(score_label)
 	score_label.position = Vector2(20, 20)
+	ui.add_child(center_label)
+	center_label.set_anchors_preset(Control.PRESET_CENTER)
+	center_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_build_stage()
 	_draw_dragon()
 	_draw_food()
+	_update_ui()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
+	# game over restart
+	if session.game_over and event is InputEventKey and event.is_pressed():
+		session = Session.new(GRID)
+		segments.clear()
+		for child in get_children():
+			if child is MeshInstance3D and child != food:
+				child.queue_free()
+		_update_ui()
+		return
+
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
 			session.dragon.turn(DIRECTIONS[action])
@@ -51,7 +66,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
-		_draw_score()
+		_update_ui()
 	_follow(delta)
 
 
@@ -92,8 +107,14 @@ func _draw_food() -> void:
 	food.position = _center(session.food)
 	
 
-func _draw_score() -> void:
+func _update_ui() -> void:
 	score_label.text = "Score: %d" % session.score
+	if not session.started:
+		center_label.text = "Press any arrow key to start"
+	elif session.game_over:
+		center_label.text = "Game Over\nPress any key to restart"
+	else:
+		center_label.text = ""
 
 
 func _center(cell: Vector2i) -> Vector3:

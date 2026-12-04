@@ -10,6 +10,8 @@ var dragon: Dragon
 var food := Vector2i.ZERO
 var score := 0
 var rng := RandomNumberGenerator.new()
+var started := false
+var game_over := false
 
 
 func _init(grid_size: Vector2i, seed_value := 121) -> void:
@@ -23,11 +25,27 @@ func _init(grid_size: Vector2i, seed_value := 121) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> void:
+	if not started or game_over:
+		return
 	dragon.tick()
-	if dragon.body[0] == food:
+	var head := dragon.body[0]
+
+	# wall collision
+	if board.is_solid(head) or _is_biting_body():
+		game_over = true
+		return
+
+	if head == food:
 		score += 1
 		dragon.grow(GROWTH_PER_FOOD)
 		place_food()
+
+
+func _is_biting_body() -> bool:
+	for i in range(1, dragon.body.size()):
+		if dragon.body[i] == dragon.body[0]:
+			return true
+	return false		
 
 
 ## Put the food on a random free cell: not solid, and not under the dragon.
