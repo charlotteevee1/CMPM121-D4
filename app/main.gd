@@ -73,14 +73,12 @@ func _draw_dragon() -> void:
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
 
+
 func _draw_food() -> void:
 	var food := MeshInstance3D.new()
 	add_child(food)
 	food.mesh = meshes["food"]
 	food.position = _center(session.food)
-
-
-
 
 
 func _center(cell: Vector2i) -> Vector3:
