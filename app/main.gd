@@ -18,12 +18,19 @@ var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var food := MeshInstance3D.new()
 var _clock := 0.0
+var score_label := Label.new()
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
 	add_child(food)
 	food.mesh = meshes["food"]
+
+	## ui
+	var ui := CanvasLayer.new()
+	add_child(ui)
+	ui.add_child(score_label)
+	score_label.position = Vector2(20, 20)
 
 	_build_stage()
 	_draw_dragon()
@@ -44,6 +51,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
+		_draw_score()
 	_follow(delta)
 
 
@@ -82,6 +90,10 @@ func _draw_dragon() -> void:
 func _draw_food() -> void:
 	# Move food to center of its cell (session.food cell)
 	food.position = _center(session.food)
+	
+
+func _draw_score() -> void:
+	score_label.text = "Score: %d" % session.score
 
 
 func _center(cell: Vector2i) -> Vector3:
