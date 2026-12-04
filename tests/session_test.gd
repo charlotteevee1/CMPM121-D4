@@ -11,3 +11,27 @@ func test_the_dragon_starts_on_open_floor_inside_a_wall() -> void:
 	var session := Session.new(Vector2i(10, 10))
 	assert_true(session.board.is_solid(Vector2i(0, 0)))
 	assert_true(not session.board.is_solid(session.dragon.body[0]))
+
+
+func test_eating_food_adds_one_to_the_score() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	session.food = Vector2i(6, 5)  # the cell right in front of the head
+	session.tick()
+	assert_eq(session.score, 1)
+
+
+func test_eating_food_grows_the_body_by_one() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	session.food = Vector2i(6, 5)
+	session.tick()
+	session.food = Vector2i(1, 1)  # move the new food away so it is not eaten too
+	session.tick()
+	assert_eq(session.dragon.body.size(), 5)  # started at 4
+
+
+func test_new_food_never_appears_on_the_body_or_a_wall() -> void:
+	var session := Session.new(Vector2i(10, 10))
+	for i in 50:
+		session.place_food()
+		assert_true(not session.dragon.body.has(session.food))
+		assert_true(not session.board.is_solid(session.food))
