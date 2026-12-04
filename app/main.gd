@@ -16,11 +16,15 @@ var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
+var food := MeshInstance3D.new()
 var _clock := 0.0
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
+	add_child(food)
+	food.mesh = meshes["food"]
+
 	_build_stage()
 	_draw_dragon()
 	_draw_food()
@@ -39,6 +43,7 @@ func _process(delta: float) -> void:
 		_clock -= TICK_SECONDS
 		session.tick()
 		_draw_dragon()
+		_draw_food()
 	_follow(delta)
 
 
@@ -75,9 +80,7 @@ func _draw_dragon() -> void:
 
 
 func _draw_food() -> void:
-	var food := MeshInstance3D.new()
-	add_child(food)
-	food.mesh = meshes["food"]
+	# Move food to center of its cell (session.food cell)
 	food.position = _center(session.food)
 
 
