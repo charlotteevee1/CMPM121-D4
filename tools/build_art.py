@@ -372,10 +372,14 @@ def build_turn(bm):
 
 def build_tail(bm):
     voxels(bm, ["""
-        .##.
-        .##.
-        ..#.
-        ..o.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        ..bbbb..
+        ...bb...
+        ...bb...
         """])
 
 
