@@ -45,7 +45,7 @@ ART = Path(__file__).resolve().parent.parent / "art"
 GLB = ART / "dragon_kit.glb"
 BLEND = ART / "dragon_kit.blend"
 
-VOXELS = 4  # voxels per cell edge
+VOXELS = 8  # voxels per cell edge
 
 MATERIALS = []  # every material, in order; a face's material_index points into this list
 PALETTE = {}  # voxel character -> index in MATERIALS; filled in by make_materials()
@@ -89,9 +89,10 @@ def srgb(hex_code):
 def make_materials():
     """One material per voxel character. Runs after reset_scene(), which would erase them."""
     PALETTE.update({
-        "#": pbr_material("Scales", "#eeff00", metallic=0.2, roughness=0.45),
+        "b": pbr_material("Brown Fur", "#6a5353", metallic=0.10, roughness=0.50),
+        "c": pbr_material("Cream Fur", "#efe9d6", metallic=0.10, roughness=0.50),
         "*": pbr_material("Gold", "#ff0000", metallic=1.0, roughness=0.3),
-        "e": pbr_material("Eye", "#ffffff", emission="#ffffff", strength=4.0),
+        "e": pbr_material("Eye", "#362222"),
         "o": pbr_material("Ember", "#ffffff", emission="#ffffff", strength=3.0),
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
         "t": pbr_material("Moss", "#6f8558", roughness=0.9),
@@ -126,85 +127,246 @@ def voxels(bm, layers, below_ground=0):
                 for face in {f for v in cube["verts"] for f in v.link_faces}:
                     face.material_index = PALETTE[char]
 
-
-# Alternate pink glowing pebble design. Smaller than apple
-# def build_food(bm):
-#    voxels(bm, ["""
-#       ....
-#       .pp.
-#       .pp.
-#       ....
-#       """, """
-#       ....
-#      .pp.
-#      .pp.
-#      ....
-#      """])
+# Small glowing pellet 
+def build_powerUp(bm):
+    voxels(bm, ["""
+       ....
+       .pp.
+       .pp.
+       ....
+        """, """
+       ....
+      .pp.
+      .pp.
+      ....
+      """])
 
 # Apple-like design
 def build_food(bm):
     voxels(bm, ["""
-        aaaa
-        aaaa
-        aaaa
-        aaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
         """, """
-        aaaa
-        aaaa
-        aaaa
-        aaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
         """, """
-        aaaa
-        aaaa
-        aaaa
-        aaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
         """, """
-        ....
-        .t..
-        ....
-        ....
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        """, """
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        """, """
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        """, """
+        ........
+        ........
+        ........
+        ...tt...
+        ...tt...
+        ........
+        ........
+        ........
+        """, """
+        ........
+        ........
+        ........
+        ...tt...
+        ...tt...
+        ........
+        ........
+        ........
         """])
 
 
 def build_head(bm):
     voxels(bm, ["""
-        .##.
-        ####
-        ####
-        .##.
+        ........
+        ..cccc..
+        .cccccc.
+        cccccccc
+        cccccccc
+        cccccccc
+        bbbbbbbb
+        .bbbbbb.
+        ..bbbb..
         """, """
-        ....
-        e##e
-        .##.
-        .##.
+        ...ee...
+        ..cccc..
+        .cccccc.
+        cccccccc
+        cccccccc
+        cccccccc
+        bbbbbbbb
+        .bbbbbb.
+        ..bbbb..
         """, """
-        ....
-        ....
-        *..*
-        ....
+        ........
+        ...cc...
+        .ceccec.
+        cccccccc
+        cccccccc
+        cccccccc
+        bbbbbbbb
+        .bbbbbb.
+        ..bbbb..
+        ""","""
+        ........
+        ........
+        .becceb.
+        bbbbbbbb
+        bbbbbbbb
+        bbbbbbbb
+        bbbbbbbb
+        .bbbbbb.
+        ..bbbb..
+        ""","""
+        ........
+        ........
+        .bbbbbb.
+        bbbbbbbb
+        bbbbbbbb
+        bbbbbbbb
+        bbbbbbbb
+        .bbbbbb.
+        ..bbbb..
+        ""","""
+        ........
+        ........
+        ........
+        .bbbbbb.
+        bbbbbbbb
+        bbbbbbbb
+        bbbbbbbb
+        .bbbbbb.
+        ""","""
+        ........
+        ........
+        ........
+        ........
+        ........
+        ..b..b..
+        ........
+        ........
         """])
 
 
 def build_straight(bm):
     voxels(bm, ["""
-        .##.
-        .##.
-        .##.
-        .##.
-        """, """
-        ....
-        .*..
-        ....
-        .*..
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        .cccccc.
+        ""","""
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        ""","""
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        .bbbbbb.
+        ""","""
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
+        ..bbbb..
         """])
 
 
 def build_turn(bm):
     voxels(bm, ["""
-        ....
-        .###
-        .###
-        .##.
+        ........
+        .ccccccc
+        .ccccccc
+        .ccccccc
+        .ccccccc
+        .ccccccc
+        .ccccccc
+        .cccccc.
+        ""","""
+        ........
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbb.
+        ""","""
+        ........
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbbb
+        .bbbbbb.
+        ""","""
+        ........
+        ........
+        ..bbbbbb
+        ..bbbbbb
+        ..bbbbbb
+        ..bbbbbb
+        ..bbbb..
+        ..bbbb..
         """])
 
 
@@ -219,19 +381,27 @@ def build_tail(bm):
 
 def build_floor(bm):
     voxels(bm, ["""
-        ssst
-        stss
-        ssss
-        tsss
+        ssssssst
+        ssssssss
+        stssssss
+        ssssssss
+        ssssssss
+        ssssssss
+        tsssssss
+        ssssssss
         """], below_ground=1)
 
 
 def build_wall(bm):
     voxels(bm, ["""
-        wwww
-        wwww
-        wwww
-        wwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
+        wwwwwwww
         """] * 3)
 
 FOOD = {

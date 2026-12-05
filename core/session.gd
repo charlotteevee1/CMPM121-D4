@@ -45,7 +45,7 @@ func _is_biting_body() -> bool:
 	for i in range(1, dragon.body.size()):
 		if dragon.body[i] == dragon.body[0]:
 			return true
-	return false		
+	return false
 
 
 ## Put the food on a random free cell: not solid, and not under the dragon.

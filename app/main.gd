@@ -105,7 +105,7 @@ func _draw_dragon() -> void:
 func _draw_food() -> void:
 	# Move food to center of its cell (session.food cell)
 	food.position = _center(session.food)
-	
+
 
 func _update_ui() -> void:
 	score_label.text = "Score: %d" % session.score

@@ -52,7 +52,9 @@ func test_hitting_a_wall_ends_the_run() -> void:
 func test_biting_the_body_ends_the_run() -> void:
 	var session := Session.new(Vector2i(10, 10))
 	session.started = true
-	session.dragon.body = [Vector2i(5, 5), Vector2i(6, 5), Vector2i(6, 6), Vector2i(5, 6), Vector2i(4, 6)]
+	session.dragon.body = [
+		Vector2i(5, 5), Vector2i(6, 5), Vector2i(6, 6), Vector2i(5, 6), Vector2i(4, 6)
+	]
 	session.dragon.heading = Vector2i.RIGHT
 	session.tick()
 	assert_true(session.game_over)
