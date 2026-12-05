@@ -17,10 +17,10 @@ var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var food := MeshInstance3D.new()
-var _clock := 0.0
 var score_label := Label.new()
 var center_label := Label.new()
 
+var _clock := 0.0
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
