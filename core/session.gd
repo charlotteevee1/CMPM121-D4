@@ -13,6 +13,14 @@ var rng := RandomNumberGenerator.new()
 var started := false
 var game_over := false
 
+# powerup variables
+var powerup_pos := Vector2i(-1, -1)
+var active_powerup: Powerup = null
+var available_powerups := [KleptomaniacPowerup, DiverPowerup, FeastPowerup]
+var bonus_foods: Array[Vector2i] = []
+var ignore_body_collision := false
+var _ticks_since_powerup := 0
+
 
 func _init(grid_size: Vector2i, seed_value := 121) -> void:
 	board = Board.bordered(grid_size)
@@ -27,18 +35,47 @@ func _init(grid_size: Vector2i, seed_value := 121) -> void:
 func tick() -> void:
 	if not started or game_over:
 		return
+
+	if active_powerup:
+		active_powerup.tick(self)
+		active_powerup.ticks_left -= 1
+		if active_powerup.ticks_left <= 0:
+			active_powerup.end(self)
+			active_powerup = null
+
 	dragon.tick()
 	var head := dragon.body[0]
 
 	# wall collision
-	if board.is_solid(head) or _is_biting_body():
+	if board.is_solid(head) or (not ignore_body_collision and _is_biting_body()):
 		game_over = true
 		return
 
 	if head == food:
-		score += 1
-		dragon.grow(GROWTH_PER_FOOD)
+		_eat_food()
 		place_food()
+
+	var eaten_bonus := -1
+	for i in bonus_foods.size():
+		if head == bonus_foods[i]:
+			_eat_food()
+			eaten_bonus = i
+			break
+	if eaten_bonus != -1:
+		bonus_foods.remove_at(eaten_bonus)
+
+	if head == powerup_pos:
+		var random_powerup = available_powerups[rng.randi_range(0, available_powerups.size() - 1)]
+		if active_powerup:
+			active_powerup.end(self)
+		active_powerup = random_powerup.new()
+		active_powerup.start(self)
+		powerup_pos = Vector2i(-1, -1)
+
+	_ticks_since_powerup += 1
+	if powerup_pos == Vector2i(-1, -1) and _ticks_since_powerup > 30 and rng.randf() < 0.05:
+		powerup_pos = get_random_free_cell()
+		_ticks_since_powerup = 0
 
 
 func _is_biting_body() -> bool:
@@ -46,6 +83,11 @@ func _is_biting_body() -> bool:
 		if dragon.body[i] == dragon.body[0]:
 			return true
 	return false
+
+
+func _eat_food() -> void:
+	score += 1
+	dragon.grow(GROWTH_PER_FOOD)
 
 
 ## Put the food on a random free cell: not solid, and not under the dragon.
@@ -61,6 +103,23 @@ func place_food() -> void:
 		return
 	var pick := rng.randi_range(0, free_cells.size() - 1)
 	food = free_cells[pick]
+
+
+func get_random_free_cell() -> Vector2i:
+	var free_cells: Array[Vector2i] = []
+	for cell: Vector2i in board.tiles:
+		if (
+			board.is_solid(cell)
+			or cell in dragon.body
+			or cell == food
+			or cell == powerup_pos
+			or cell in bonus_foods
+		):
+			continue
+		free_cells.append(cell)
+	if free_cells.is_empty():
+		return Vector2i(-1, -1)
+	return free_cells[rng.randi_range(0, free_cells.size() - 1)]
 
 
 ## Swap the board for a level read from text, then put the food on it.

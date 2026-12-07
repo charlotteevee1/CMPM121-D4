@@ -22,6 +22,8 @@ var center_label := Label.new()
 var stage: Stage
 var level_names: Array[String] = []
 var level_index := 0
+var powerup_mesh := MeshInstance3D.new()
+var bonus_food_meshes: Array[MeshInstance3D] = []
 
 var _clock := 0.0
 
@@ -32,6 +34,8 @@ func _ready() -> void:
 	session = _new_session()
 	add_child(food)
 	food.mesh = meshes["food"]
+	add_child(powerup_mesh)
+	powerup_mesh.mesh = meshes["powerup"]
 
 	## ui
 	var ui := CanvasLayer.new()
@@ -80,6 +84,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_food()
+		_draw_powerups()
 		_update_ui()
 	_follow(delta)
 
@@ -120,6 +125,27 @@ func _draw_dragon() -> void:
 func _draw_food() -> void:
 	# Move food to center of its cell (session.food cell)
 	food.position = _center(session.food)
+
+
+func _draw_powerups() -> void:
+	if session.powerup_pos != Vector2i(-1, -1):
+		powerup_mesh.visible = true
+		powerup_mesh.position = _center(session.powerup_pos)
+	else:
+		powerup_mesh.visible = false
+
+	while bonus_food_meshes.size() < session.bonus_foods.size():
+		var food_mesh := MeshInstance3D.new()
+		food_mesh.mesh = meshes["food"]
+		add_child(food_mesh)
+		bonus_food_meshes.append(food_mesh)
+
+	for i in bonus_food_meshes.size():
+		if i < session.bonus_foods.size():
+			bonus_food_meshes[i].visible = true
+			bonus_food_meshes[i].position = _center(session.bonus_foods[i])
+		else:
+			bonus_food_meshes[i].visible = false
 
 
 func _update_ui() -> void:

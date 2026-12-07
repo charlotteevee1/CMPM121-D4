@@ -493,7 +493,8 @@ def build_wall(bm):
         """] * 3)
 
 FOOD = {
-    "food": build_food
+    "food": build_food,
+    "powerup": build_powerUp
 }
 
 PIECES = {  # the dragon kit; the game finds each mesh by these names
