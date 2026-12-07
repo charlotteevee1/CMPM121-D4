@@ -64,4 +64,4 @@ versions we run (Godot 4.7, Blender 5.2). Add a row when a decision depends on o
 
 | Claim | Source (link) | How we checked it |
 | --- | --- | --- |
-| _what the tool does_ | _manual page or source file_ | _what we ran or looked at_ |
+   | Emission set on a Blender material survives export to Godot | Blender manual, glTF 2.0 page, Materials section: https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html | The manual lists Emissive as a supported channel. In `deno task kit` the floor's Sparkle dots appear, but at strength 1.0 they do not visibly glow, so we have not confirmed emission in the game |
