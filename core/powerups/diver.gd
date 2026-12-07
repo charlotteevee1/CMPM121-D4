@@ -3,7 +3,8 @@ extends "res://core/powerup.gd"
 
 
 func _init() -> void:
-	ticks_left = 30
+	ticks_left = 60
+	message = "Diver: no longer run into yourself"
 
 
 func start(session: Session) -> void:

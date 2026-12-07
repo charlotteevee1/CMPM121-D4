@@ -19,6 +19,7 @@ var camera := Camera3D.new()
 var food := MeshInstance3D.new()
 var score_label := Label.new()
 var center_label := Label.new()
+var powerup_label := Label.new()
 var stage: Stage
 var level_names: Array[String] = []
 var level_index := 0
@@ -40,14 +41,22 @@ func _ready() -> void:
 	## ui
 	var ui := CanvasLayer.new()
 	add_child(ui)
+
 	ui.add_child(score_label)
 	score_label.position = Vector2(20, 20)
 	score_label.add_theme_font_size_override("font_size", 28)
+
 	ui.add_child(center_label)
 	center_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	center_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	center_label.add_theme_font_size_override("font_size", 48)
+
+	ui.add_child(powerup_label)
+	powerup_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	powerup_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	powerup_label.position = Vector2i(0, 20)
+	powerup_label.add_theme_font_size_override("font_size", 28)
 
 	_build_stage()
 	_draw_dragon()
@@ -150,6 +159,12 @@ func _draw_powerups() -> void:
 
 func _update_ui() -> void:
 	score_label.text = "Score: %d" % session.score
+
+	if session.active_powerup:
+		powerup_label.text = session.active_powerup.message
+	else:
+		powerup_label.text = ""
+
 	if not session.started:
 		center_label.text = "Press any arrow key to start"
 	elif session.game_over:

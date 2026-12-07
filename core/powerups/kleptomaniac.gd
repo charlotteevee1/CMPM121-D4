@@ -3,7 +3,8 @@ extends "res://core/powerup.gd"
 
 
 func _init() -> void:
-	ticks_left = 30
+	ticks_left = 60
+	message = "Kleptomaniac: autopilot towards food"
 
 
 func tick(session: Session) -> void:

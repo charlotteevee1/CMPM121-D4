@@ -73,7 +73,7 @@ func tick() -> void:
 		powerup_pos = Vector2i(-1, -1)
 
 	_ticks_since_powerup += 1
-	if powerup_pos == Vector2i(-1, -1) and _ticks_since_powerup > 30 and rng.randf() < 0.05:
+	if powerup_pos == Vector2i(-1, -1) and _ticks_since_powerup > 30:
 		powerup_pos = get_random_free_cell()
 		_ticks_since_powerup = 0
 
