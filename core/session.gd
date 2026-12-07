@@ -61,3 +61,11 @@ func place_food() -> void:
 		return
 	var pick := rng.randi_range(0, free_cells.size() - 1)
 	food = free_cells[pick]
+
+
+## Swap the board for a level read from text, then put the food on it.
+func use_level(level: Level) -> void:
+	board = Board.new()
+	board.size = level.size
+	board.tiles = level.tiles
+	place_food()

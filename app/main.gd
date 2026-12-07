@@ -19,12 +19,17 @@ var camera := Camera3D.new()
 var food := MeshInstance3D.new()
 var score_label := Label.new()
 var center_label := Label.new()
+var stage: Stage
+var level_names: Array[String] = []
+var level_index := 0
 
 var _clock := 0.0
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
+	level_names = LevelFiles.names()
+	session = _new_session()
 	add_child(food)
 	food.mesh = meshes["food"]
 
@@ -50,11 +55,15 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# game over restart
 	if session.game_over and event is InputEventKey and event.is_pressed():
-		session = Session.new(GRID)
+		level_index = (level_index + 1) % level_names.size()
+		session = _new_session()
 		segments.clear()
 		for child in get_children():
 			if child is MeshInstance3D and child != food:
 				child.queue_free()
+		stage.queue_free()
+		stage = Stage.new(session.board.tiles, meshes)
+		add_child(stage)
 		_update_ui()
 		return
 
@@ -77,7 +86,8 @@ func _process(delta: float) -> void:
 
 ## Sky, light, and tiles live in app/stage.gd; the camera follows the head.
 func _build_stage() -> void:
-	add_child(Stage.new(session.board.tiles, meshes))
+	stage = Stage.new(session.board.tiles, meshes)
+	add_child(stage)
 	add_child(camera)
 	camera.position = _center(session.dragon.body[0]) + CAMERA_OFFSET
 
@@ -124,3 +134,16 @@ func _update_ui() -> void:
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+
+## A fresh run on the current level. Falls back to the plain bordered board if
+## there are no level files or the level does not parse.
+func _new_session() -> Session:
+	if level_names.is_empty():
+		return Session.new(GRID)
+	var level := Level.parse(LevelFiles.read(level_names[level_index]))
+	if level == null:
+		return Session.new(GRID)
+	var new_session := Session.new(level.size)
+	new_session.use_level(level)
+	return new_session

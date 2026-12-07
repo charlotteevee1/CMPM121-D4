@@ -14,8 +14,8 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 
 | Item | Group | Done when (in your words) |
 | --- | --- | --- |
-| _item_ | _group_ | _what you will be able to show_ |
-| _item_ | _group_ | _what you will be able to show_ |
+   | Levels in text files | Language | Three levels live as text files in `levels/`, one character per cell with a legend that maps characters to tile kinds. Adding a level doesnt need any code!! A test loads every level, and a test checks the otter's start is clear |
+   | Sound as code | Content | A Python script writes the sound effects, and at least three game events (eating, crashing, starting) play them, triggered from the core's signals |
 
 ## Words we use
 
