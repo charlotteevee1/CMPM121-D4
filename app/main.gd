@@ -57,6 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
+			session.started = true
 			session.dragon.turn(DIRECTIONS[action])
 
 
