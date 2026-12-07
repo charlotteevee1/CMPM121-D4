@@ -33,9 +33,12 @@ func _ready() -> void:
 	add_child(ui)
 	ui.add_child(score_label)
 	score_label.position = Vector2(20, 20)
+	score_label.add_theme_font_size_override("font_size", 28)
 	ui.add_child(center_label)
-	center_label.set_anchors_preset(Control.PRESET_CENTER)
+	center_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	center_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	center_label.add_theme_font_size_override("font_size", 48)
 
 	_build_stage()
 	_draw_dragon()
