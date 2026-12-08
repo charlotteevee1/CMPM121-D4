@@ -15,7 +15,6 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 | Item | Group | Done when (in your words) |
 | --- | --- | --- |
    | Levels in text files | Language | Three levels live as text files in `levels/`, one character per cell with a legend that maps characters to tile kinds. Adding a level doesnt need any code!! A test loads every level, and a test checks the otter's start is clear |
-   | Sound as code | Content | A Python script writes the sound effects, and at least three game events (eating, crashing, starting) play them, triggered from the core's signals |
    | Powerups | Systems | A system is set up where powerups can be added without changing the overall structure. There are at least three powerups that are distinct from each other, each their own subclass of a powerup parent class. Tests are in place to make sure each powerup works as intended |
 
 ## Words we use
