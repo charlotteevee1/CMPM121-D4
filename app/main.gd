@@ -72,7 +72,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		session = _new_session()
 		segments.clear()
 		for child in get_children():
-			if child is MeshInstance3D and child != food:
+			if child == food or child == powerup_mesh:
+				continue
+			if child in bonus_food_meshes:
+				continue
+			if child is MeshInstance3D:
 				child.queue_free()
 		stage.queue_free()
 		stage = Stage.new(session.board.tiles, meshes)
