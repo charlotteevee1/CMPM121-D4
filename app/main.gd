@@ -66,9 +66,11 @@ func _ready() -> void:
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
-	# game over restart
-	if session.game_over and event is InputEventKey and event.is_pressed():
-		level_index = (level_index + 1) % level_names.size()
+	# game over or level complete: any new key press continues
+	var run_ended := session.game_over or session.level_complete
+	if run_ended and event is InputEventKey and event.is_pressed() and not event.is_echo():
+		if session.level_complete and not level_names.is_empty():
+			level_index = (level_index + 1) % level_names.size()
 		session = _new_session()
 		segments.clear()
 		for child in get_children():
@@ -162,7 +164,9 @@ func _draw_powerups() -> void:
 
 
 func _update_ui() -> void:
-	score_label.text = "Score: %d" % session.score
+	score_label.text = (
+		"Level %d  Fish %d/%d" % [level_index + 1, session.score, Session.FISH_TO_CLEAR]
+	)
 
 	if session.active_powerup:
 		powerup_label.text = session.active_powerup.message
@@ -172,7 +176,9 @@ func _update_ui() -> void:
 	if not session.started:
 		center_label.text = "Press any arrow key to start"
 	elif session.game_over:
-		center_label.text = "Game Over\nPress any key to restart"
+		center_label.text = "Game Over\nPress any key to try again"
+	elif session.level_complete:
+		center_label.text = "Level Complete!\nPress any key for the next level"
 	else:
 		center_label.text = ""
 

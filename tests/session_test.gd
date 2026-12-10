@@ -75,3 +75,13 @@ func test_nothing_moves_until_the_first_arrow_key() -> void:
 	var start_head := session.dragon.body[0]
 	session.tick()
 	assert_eq(session.dragon.body[0], start_head)
+
+
+func test_eating_enough_fish_completes_the_level() -> void:
+	var session := Session.new(Vector2i(20, 10))
+	session.started = true
+	for i in Session.FISH_TO_CLEAR:
+		assert_true(not session.level_complete)
+		session.food = session.dragon.body[0] + session.dragon.heading
+		session.tick()
+	assert_true(session.level_complete)

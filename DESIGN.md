@@ -14,8 +14,8 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 
 | Item | Group | Done when (in your words) |
 | --- | --- | --- |
-   | Levels in text files | Language | Three levels live as text files in `levels/`, one character per cell with a legend that maps characters to tile kinds. Adding a level doesnt need any code!! A test loads every level, and a test checks the otter's start is clear |
-   | Powerups | Systems | A system is set up where powerups can be added without changing the overall structure. There are at least three powerups that are distinct from each other, each their own subclass of a powerup parent class. Tests are in place to make sure each powerup works as intended |
+   | Levels in text files | Language | Three levels live as text files in `levels/`, one character per cell with a legend that maps characters to tile kinds. Adding a level doesnt need any code!! A test loads every level, and a test checks the otter's start is clear | Eating 5 fish completes a level and loads the next one; a crash retries the same level.
+   | Powerups | Systems | A system is set up where powerups can be added without changing the overall structure. There are at least three powerups that are distinct from each other, each their own subclass of a powerup parent class. Tests are in place to make sure each powerup works as intended | 
 
 ## Words we use
 
@@ -30,6 +30,8 @@ already here from the starter; keep them accurate as you change things.
 | tile kind | what a cell is made of, such as `floor` or `wall` | `Board.TILES`, `TILES` in `tools/build_art.py` |
 | piece | one model in the kit: head, straight, turn, tail | `Kit.Piece`, `PIECES` in `tools/build_art.py` |
 | _word_ | _meaning_ | _where_ |
+
+| level complete | the run ended by eating enough fish; the next key press loads the next level | `Session.level_complete`, `Session.FISH_TO_CLEAR` in `core/session.gd` |
 
 ## Where things live
 

@@ -4,6 +4,7 @@
 class_name Session
 extends RefCounted
 const GROWTH_PER_FOOD := 1
+const FISH_TO_CLEAR := 5
 
 var board: Board
 var dragon: Dragon
@@ -12,6 +13,7 @@ var score := 0
 var rng := RandomNumberGenerator.new()
 var started := false
 var game_over := false
+var level_complete := false
 
 # powerup variables
 var powerup_pos := Vector2i(-1, -1)
@@ -33,7 +35,7 @@ func _init(grid_size: Vector2i, seed_value := 121) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> void:
-	if not started or game_over:
+	if not started or game_over or level_complete:
 		return
 
 	if active_powerup:
@@ -88,6 +90,8 @@ func _is_biting_body() -> bool:
 func _eat_food() -> void:
 	score += 1
 	dragon.grow(GROWTH_PER_FOOD)
+	if score >= FISH_TO_CLEAR:
+		level_complete = true
 
 
 ## Put the food on a random free cell: not solid, and not under the dragon.
