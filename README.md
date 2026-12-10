@@ -1,8 +1,24 @@
-# D4 dev starter (proof of concept)
+# D4 Project
 
-A voxel dragon on a grid, snake rules: Godot and Blender, driven from text, with the same task
-habits as D3. The dragon moves and turns; food, growth, and collisions are yours to add,
-in `core/session.gd`.
+An otter swimming in a body of water filled with rocks to avoid, eating fish, and feeling like a collector with powerups that guide you the fish, spawn more fish, and allow you to ignore collision with yourself.
+
+**Playable Link:** https://charlotteevee1.github.io/CMPM121-D4/
+
+## How to play
+
+- **Arrow keys:** Starting moving and change the direction of the otter.
+- **Goal:** Collect as many fish as you can and grow longer.
+- **Powerups:** Collect powerups that grant temporary augments.
+
+## How to run it
+
+1. Install Deno and uv
+2. Run `deno task setup`
+3. Run `deno task dev`
+
+## Adding a tile kind
+
+Add the tile's rules to `Board.TILES` in `core/board.gd`, add a voxel builder to `TILES` in `tools/build_art.py`, run `deno task art`, and make sure `deno task ci` passes all tests. `DESIGN.md` for more information.
 
 | You want to | Run | What happens |
 | --- | --- | --- |
