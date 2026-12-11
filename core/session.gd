@@ -21,8 +21,8 @@ var active_powerup: Powerup = null
 var available_powerups := [KleptomaniacPowerup, DiverPowerup, FeastPowerup]
 var bonus_foods: Array[Vector2i] = []
 var ignore_body_collision := false
-var _ticks_since_powerup := 0
 var random_powerup
+var _ticks_since_powerup := 0
 
 
 func _init(grid_size: Vector2i, seed_value := 121) -> void:
