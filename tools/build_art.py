@@ -91,6 +91,7 @@ def make_materials():
     PALETTE.update({
         "b": pbr_material("Brown Fur", "#6a5353", metallic=0.10, roughness=0.50),
         "c": pbr_material("Cream Fur", "#efe9d6", metallic=0.10, roughness=0.50),
+        "g": pbr_material("Gray", "#a28e61", emission="#a28e61", strength=0.05),
         "e": pbr_material("Eye", "#362222"),
         #"o": pbr_material("Ember", "#ffffff", emission="#ffffff", strength=3.0),
         "*": pbr_material("Sparkle", "#2c91cb", emission="#2c91cb", strength=1.0),
@@ -99,6 +100,7 @@ def make_materials():
         "p": pbr_material("Pink Glow", "#d75e5e", emission="#d75e5e", strength=3.0),
         "s": pbr_material("Starfish", "#713567", emission="#713567", strength=0.05),
         "f": pbr_material("Fish", "#9f591f", emission="#d75e5e", strength=0.05),
+        "h": pbr_material("Shell", "#cfb06d", emission="#cfb06d", strength=0.05),
         "a": pbr_material("Red", "#9f1f1f", emission="#d75e5e", strength=0.05),
 
 
@@ -128,7 +130,7 @@ def voxels(bm, layers, below_ground=0):
                 for face in {f for v in cube["verts"] for f in v.link_faces}:
                     face.material_index = PALETTE[char]
 
-# Small glowing pellet 
+# Starfish 
 def build_powerUp(bm):
     voxels(bm, ["""
         ...cc...
@@ -146,13 +148,32 @@ def build_powerUp(bm):
         ..ssss..
         .ssssss.
         ss....ss
-
-        
-        
-
-
-       
       """])
+
+
+def build_shell(bm):
+    voxels(bm, ["""
+        ..ghhg..
+        .ghhhhg.
+        hghhhhgh
+        hhghhghh
+        .hhhhhh.
+        ..hhhh..
+        .hhhhhh.
+        ""","""
+        ..ghhg..
+        .ghhhhg.
+        hghhhhgh
+        hhghhghh
+        .hhhhhh.
+        ..hhhh..
+        ........
+                
+                
+                
+    """])
+
+    
 
 def build_food(bm):
     voxels(bm, ["""
@@ -505,9 +526,10 @@ def build_wall(bm):
         rrrrrrrr
         """] * 3)
 
-FOOD = {
+CONSUMABLE = {
     "food": build_food,
-    "powerup": build_powerUp
+    "powerup": build_powerUp,
+    "shell": build_shell
 }
 
 PIECES = {  # the dragon kit; the game finds each mesh by these names
@@ -555,7 +577,7 @@ def lay_out_kit(scene):
     """One row per registry, so a GLB viewer shows a tidy catalog instead of every piece
     stacked on the origin. Each mesh is still modeled around its own cell's center."""
     spacing = 1.5
-    for row, registry in enumerate([FOOD, PIECES, TILES]):
+    for row, registry in enumerate([CONSUMABLE, PIECES, TILES]):
         for column, (name, build) in enumerate(registry.items()):
             make_object(scene, name, build, location=(column * spacing, -row * spacing, 0))
 
