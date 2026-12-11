@@ -130,6 +130,8 @@ def voxels(bm, layers, below_ground=0):
                 for face in {f for v in cube["verts"] for f in v.link_faces}:
                     face.material_index = PALETTE[char]
 
+
+
 # Starfish 
 def build_powerUp(bm):
     voxels(bm, ["""
@@ -167,10 +169,37 @@ def build_shell(bm):
         hhghhghh
         .hhhhhh.
         ..hhhh..
-        ........
-                
-                
-                
+        ........    
+    """])
+
+def build_crab(bm): 
+    voxels(bm, ["""
+    aa....aa
+    aa....aa
+    .ae..ea.
+    ..aaaa..
+    .aaaaaa.
+    a.aaaa.a
+    .a.aa.a.
+    ..a..a..
+    ""","""
+    aa....aa
+    aa....aa
+    .a....a.
+    ..aaaa..
+    .aaaaaa.
+    ..aaaa..
+    ...aa...
+    ........
+
+
+
+    
+    
+    
+    
+    
+    
     """])
 
     
@@ -529,7 +558,8 @@ def build_wall(bm):
 CONSUMABLE = {
     "food": build_food,
     "powerup": build_powerUp,
-    "shell": build_shell
+    "shell": build_shell,
+    "crab": build_crab
 }
 
 PIECES = {  # the dragon kit; the game finds each mesh by these names
