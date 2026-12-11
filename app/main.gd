@@ -25,18 +25,25 @@ var level_names: Array[String] = []
 var level_index := 0
 var powerup_mesh := MeshInstance3D.new()
 var bonus_food_meshes: Array[MeshInstance3D] = []
+var powerup_meshes
 
 var _clock := 0.0
 
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
+
+	powerup_meshes = {
+		KleptomaniacPowerup: meshes["crab"],
+		DiverPowerup: meshes["starfish"],
+		FeastPowerup: meshes["shell"]
+	}
+
 	level_names = LevelFiles.names()
 	session = _new_session()
 	add_child(food)
 	food.mesh = meshes["food"]
 	add_child(powerup_mesh)
-	powerup_mesh.mesh = meshes["powerup"]
 
 	## ui
 	var ui := CanvasLayer.new()
@@ -144,6 +151,7 @@ func _draw_food() -> void:
 
 func _draw_powerups() -> void:
 	if session.powerup_pos != Vector2i(-1, -1):
+		powerup_mesh.mesh = powerup_meshes[session.random_powerup]
 		powerup_mesh.visible = true
 		powerup_mesh.position = _center(session.powerup_pos)
 	else:

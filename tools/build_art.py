@@ -133,7 +133,7 @@ def voxels(bm, layers, below_ground=0):
 
 
 # Starfish 
-def build_powerUp(bm):
+def build_starfish(bm):
     voxels(bm, ["""
         ...cc...
         ..cccc..
@@ -557,7 +557,7 @@ def build_wall(bm):
 
 CONSUMABLE = {
     "food": build_food,
-    "powerup": build_powerUp,
+    "starfish": build_starfish,
     "shell": build_shell,
     "crab": build_crab
 }

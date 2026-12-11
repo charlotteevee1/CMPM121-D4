@@ -22,6 +22,7 @@ var available_powerups := [KleptomaniacPowerup, DiverPowerup, FeastPowerup]
 var bonus_foods: Array[Vector2i] = []
 var ignore_body_collision := false
 var _ticks_since_powerup := 0
+var random_powerup
 
 
 func _init(grid_size: Vector2i, seed_value := 121) -> void:
@@ -67,7 +68,6 @@ func tick() -> void:
 		bonus_foods.remove_at(eaten_bonus)
 
 	if head == powerup_pos:
-		var random_powerup = available_powerups[rng.randi_range(0, available_powerups.size() - 1)]
 		if active_powerup:
 			active_powerup.end(self)
 		active_powerup = random_powerup.new()
@@ -76,6 +76,7 @@ func tick() -> void:
 
 	_ticks_since_powerup += 1
 	if powerup_pos == Vector2i(-1, -1) and _ticks_since_powerup > 30:
+		random_powerup = available_powerups[rng.randi_range(0, available_powerups.size() - 1)]
 		powerup_pos = get_random_free_cell()
 		_ticks_since_powerup = 0
 
